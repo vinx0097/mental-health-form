@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Mental Health Screening</title>
+</head>
+<body>
+
+<h1>Mental Health Cross-Cutting Screener</h1>
+
+<form id="screeningForm">
+
+  <div>
+    Depression
+    <select id="depression">
+      <option value="0">0</option>
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+    </select>
+  </div>
+
+  <div>
+    Anxiety
+    <select id="anxiety">
+      <option value="0">0</option>
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+    </select>
+  </div>
+
+  <button type="submit">Submit</button>
+</form>
+
+<div id="results"></div>
+
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxl3FmNgqL5pyGTuaFFGM_hQEwPP1wY6ZtSiAMyXfQFiaioxAeWsysLqeQ97Vk-aqDn/exec";
+
+  document.getElementById("screeningForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const data = {
+      stage: "level1",
+      depression: document.getElementById("depression").value,
+      anxiety: document.getElementById("anxiety").value
+    };
+
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(res => {
+      document.getElementById("results").innerText = "Saved: " + res.status;
+    })
+    .catch(err => {
+      document.getElementById("results").innerText = "Error: " + err;
+    });
+  });
+</script>
+
+</body>
+</html>
